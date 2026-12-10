@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/devops-nextjs-oci
+  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/parcial
 
 jobs:
   test:
@@ -29,7 +29,7 @@ jobs:
         run: npm run build
 
   docker:
-    name: Build y push a DockerHub (main)
+    name: Build y push a DockerHub
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
